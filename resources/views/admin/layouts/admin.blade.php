@@ -497,6 +497,150 @@
         flex: 1 1 100%;
       }
     }
+
+    /* ==========================================================================
+       PAGINATION & SVG PROTECTION
+       ========================================================================== */
+    /* Universal SVG size protection across admin to prevent blowout */
+    svg.w-5, svg.h-5, svg.w-4, svg.h-4, svg.w-6, svg.h-6,
+    nav[role="navigation"] svg,
+    .pagination svg {
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 16px !important;
+      min-height: 16px !important;
+      max-width: 16px !important;
+      max-height: 16px !important;
+      display: inline-block !important;
+      vertical-align: middle !important;
+    }
+
+    /* Custom Responsive Pagination Component */
+    .alc-pagination-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 0 6px;
+      font-size: 13.5px;
+      color: #64748b;
+    }
+    .alc-pagination-info {
+      font-size: 13px;
+      color: #64748b;
+    }
+    .alc-pagination-info strong {
+      color: var(--dark);
+      font-weight: 700;
+    }
+    .alc-pagination-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .alc-page-numbers {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .alc-page-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .alc-page-link:hover:not(.disabled):not(.active):not(.alc-page-dots) {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: var(--primary);
+    }
+    .alc-page-link.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 128, 193, 0.25);
+      cursor: default;
+    }
+    .alc-page-link.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: #f8fafc;
+      border-color: var(--border);
+      color: #94a3b8;
+    }
+    .alc-page-link.alc-page-dots {
+      border: none;
+      background: transparent;
+      cursor: default;
+      color: #94a3b8;
+      min-width: 24px;
+      padding: 0;
+    }
+    .alc-page-prev,
+    .alc-page-next {
+      padding: 0 14px;
+    }
+
+    /* Fallback protection for any Laravel default tailwind pagination markup */
+    nav[role="navigation"] {
+      max-width: 100%;
+    }
+    nav[role="navigation"] .flex {
+      display: flex;
+      align-items: center;
+    }
+    nav[role="navigation"] .justify-between {
+      justify-content: space-between;
+    }
+    nav[role="navigation"] .items-center {
+      align-items: center;
+    }
+    nav[role="navigation"] .shadow-sm {
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    nav[role="navigation"] .rounded-md {
+      border-radius: 8px;
+    }
+    nav[role="navigation"] a,
+    nav[role="navigation"] span {
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .alc-pagination-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .alc-pagination-nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .alc-page-numbers {
+        display: none;
+      }
+      .alc-page-prev,
+      .alc-page-next {
+        flex: 1;
+        text-align: center;
+        justify-content: center;
+      }
+    }
   </style>
   @yield('styles')
 </head>

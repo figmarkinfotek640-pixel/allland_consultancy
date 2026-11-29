@@ -13407,3 +13407,126 @@ body {
   transform: translateY(-2px) !important;
   box-shadow: 0 6px 18px rgba(5, 128, 193, 0.28) !important;
 }
+
+/* ==========================================================================
+   GLOBAL PAGINATION & SVG SIZING PROTECTION
+   ========================================================================== */
+svg.w-5, svg.h-5, svg.w-4, svg.h-4, svg.w-6, svg.h-6,
+nav[role="navigation"] svg,
+.pagination svg {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+.alc-pagination-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 24px 0 10px;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.alc-pagination-info {
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.alc-pagination-info strong {
+  color: #1D253A;
+  font-weight: 700;
+}
+
+.alc-pagination-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.alc-page-numbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.alc-page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.alc-page-link:hover:not(.disabled):not(.active):not(.alc-page-dots) {
+  background: #F8FAFC;
+  border-color: #0580C1;
+  color: #0580C1;
+}
+
+.alc-page-link.active {
+  background: #0580C1;
+  border-color: #0580C1;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(5, 128, 193, 0.25);
+  cursor: default;
+}
+
+.alc-page-link.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+  color: #94A3B8;
+}
+
+.alc-page-link.alc-page-dots {
+  border: none;
+  background: transparent;
+  cursor: default;
+  color: #94A3B8;
+  min-width: 24px;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .alc-pagination-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .alc-pagination-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .alc-page-numbers {
+    display: none;
+  }
+  .alc-page-prev,
+  .alc-page-next {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+  }
+}
+

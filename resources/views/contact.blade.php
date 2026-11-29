@@ -107,9 +107,9 @@
         </div>
 
         <div class="branch-common-contacts">
-          <a href="tel:+919074024242" class="common-contact-link">
+          <a href="tel:+919074124242" class="common-contact-link">
             <span class="icon">📞</span>
-            <span>+91 9074 024 242</span>
+            <span>+91 9074 124 242</span>
           </a>
           <a href="mailto:info@alllandconsultancy.com" class="common-contact-link">
             <span class="icon">✉️</span>
@@ -122,7 +122,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
             Get Directions
           </a>
-          <a href="https://wa.me/918590724242?text=Hello%20All%20Land%20Consultancy%2C%20I%20would%20like%20to%20visit%20your%20Pala%20Branch" target="_blank" rel="noopener" class="btn-branch-chat">
+          <a href="https://wa.me/919074124242?text=Hello%20All%20Land%20Consultancy%2C%20I%20would%20like%20to%20visit%20your%20Pala%20Branch" target="_blank" rel="noopener" class="btn-branch-chat">
             WhatsApp
           </a>
         </div>
@@ -173,7 +173,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
             Get Directions
           </a>
-          <a href="https://wa.me/918590724242?text=Hello%20All%20Land%20Consultancy%2C%20I%20would%20like%20to%20visit%20your%20Aluva%20Head%20Office" target="_blank" rel="noopener" class="btn-branch-chat">
+          <a href="https://wa.me/919074024242?text=Hello%20All%20Land%20Consultancy%2C%20I%20would%20like%20to%20visit%20your%20Aluva%20Head%20Office" target="_blank" rel="noopener" class="btn-branch-chat">
             WhatsApp
           </a>
         </div>
@@ -209,9 +209,9 @@
         </div>
 
         <div class="branch-common-contacts">
-          <a href="tel:+919074024242" class="common-contact-link">
+          <a href="tel:+918281414242" class="common-contact-link">
             <span class="icon">📞</span>
-            <span>+91 9074 024 242</span>
+            <span>+91 82814 14242</span>
           </a>
           <a href="mailto:info@alllandconsultancy.com" class="common-contact-link">
             <span class="icon">✉️</span>
@@ -224,7 +224,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
             Get Directions
           </a>
-          <a href="https://wa.me/918590724242?text=Hello%20All%20Land%20Consultancy%2C%20I%20would%20like%20to%20visit%20your%20Adoor%20Branch" target="_blank" rel="noopener" class="btn-branch-chat">
+          <a href="https://wa.me/918281414242?text=Hello%20All%20Land%20Consultancy%2C%20I%20would%20like%20to%20visit%20your%20Adoor%20Branch" target="_blank" rel="noopener" class="btn-branch-chat">
             WhatsApp
           </a>
         </div>
