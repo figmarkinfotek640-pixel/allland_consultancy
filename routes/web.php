@@ -108,6 +108,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::resource('reels', AdminInstagramReelController::class);
 
     // Google Reviews Management
+    Route::post('reviews/sync', [AdminReviewController::class, 'syncGoogle'])->name('reviews.sync');
     Route::patch('reviews/{review}/toggle', [AdminReviewController::class, 'toggleActive'])->name('reviews.toggle');
     Route::resource('reviews', AdminReviewController::class);
 

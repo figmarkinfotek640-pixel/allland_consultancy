@@ -44,7 +44,13 @@
       <h2 class="card-title">Verified Google Reviews</h2>
       <p style="font-size:13px;color:#64748b;margin-top:2px;">Add, edit, reorder, or toggle candidate reviews displayed on the Homepage &amp; About Us page</p>
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <form action="{{ route('admin.reviews.sync') }}" method="POST" style="display:inline;" onsubmit="return confirm('Fetch latest candidate reviews directly from Google Places API?');">
+        @csrf
+        <button type="submit" class="btn btn-outline" style="font-size:12.5px;color:#0580C1;border-color:rgba(5,128,193,0.3);background:#F0F9FF;">
+          ⚡ Sync from Google
+        </button>
+      </form>
       <a href="https://maps.google.com/?q=All+Land+Consultancy+Aluva" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:12.5px;">
         View Live on Google Maps ↗
       </a>

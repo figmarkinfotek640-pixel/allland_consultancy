@@ -110,4 +110,15 @@ class ReviewController extends Controller
 
         return redirect()->back()->with('success', 'Review visibility updated.');
     }
+
+    public function syncGoogle(\App\Services\GooglePlacesService $service)
+    {
+        $result = $service->sync();
+
+        if ($result['success']) {
+            return redirect()->route('admin.reviews.index')->with('success', $result['message']);
+        }
+
+        return redirect()->route('admin.reviews.index')->with('error', $result['message']);
+    }
 }
