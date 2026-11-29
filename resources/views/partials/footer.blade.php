@@ -1,10 +1,10 @@
 <!-- FOOTER -->
-<footer id="contact" class="site-footer">
-  <div class="wrap footer-top">
+<footer id="contact" class="site-footer" style="padding-top: 20px;">
+  <div class="wrap footer-top" style="padding-top: 36px !important; padding-bottom: 28px !important;">
     <div class="footer-grid">
 
       <div>
-        <img src="{{ asset('images/all-land-logo.png') }}" alt="All Land Consultancy Logo" class="footer-logo">
+        <img src="{{ asset('images/all-land-logo.png') }}" alt="All Land Consultancy Logo" class="footer-logo" style="margin-top: 6px !important; margin-bottom: 14px !important; display: block;">
         <p class="footer-tagline">"The future belongs to those who can imagine it, design it and execute it."</p>
         <div class="footer-soc">
           <a href="https://www.instagram.com/all_land_consultancy/" target="_blank" rel="noopener" class="footer-soc-link soc-instagram" aria-label="Instagram" title="Follow on Instagram">

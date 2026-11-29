@@ -42,10 +42,10 @@
       </div>
 
       <div class="hero-stats">
-        <div class="hero-stat">
+        <a href="https://maps.google.com/?q=All+Land+Consultancy+Aluva" target="_blank" rel="noopener" class="hero-stat" style="text-decoration:none;color:inherit;cursor:pointer;" title="View Verified Reviews on Google Maps">
           <span class="hero-stat-num">4.9 <span class="hero-stat-stars">★★★★★</span></span>
-          <div class="hero-stat-label">401+ Google Reviews</div>
-        </div>
+          <div class="hero-stat-label">401+ Google Reviews ↗</div>
+        </a>
         <div class="hero-stat-div"></div>
         <div class="hero-stat">
           <span class="hero-stat-num">2,500+</span>

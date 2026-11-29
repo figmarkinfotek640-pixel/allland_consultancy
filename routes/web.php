@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
 use App\Http\Controllers\Admin\InstagramReelController as AdminInstagramReelController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 
 /*
 |--------------------------------------------------------------------------
@@ -105,6 +106,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // Instagram Reels Management
     Route::patch('reels/{reel}/toggle', [AdminInstagramReelController::class, 'toggleStatus'])->name('reels.toggle');
     Route::resource('reels', AdminInstagramReelController::class);
+
+    // Google Reviews Management
+    Route::patch('reviews/{review}/toggle', [AdminReviewController::class, 'toggleActive'])->name('reviews.toggle');
+    Route::resource('reviews', AdminReviewController::class);
 
     // Inquiries Management
     Route::get('inquiries', [AdminInquiryController::class, 'index'])->name('inquiries.index');

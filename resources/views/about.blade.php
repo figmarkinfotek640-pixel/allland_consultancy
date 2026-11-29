@@ -206,7 +206,7 @@
 
       <div class="about-reviews-header-right">
         <!-- Official Google Scorecard Card -->
-        <div class="about-google-score-card">
+        <a href="https://maps.google.com/?q=All+Land+Consultancy+Aluva" target="_blank" rel="noopener" class="about-google-score-card" style="text-decoration:none;cursor:pointer;" title="View all verified reviews on Google Maps">
           <div class="google-logo-box">
             <svg class="google-svg-logo" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
@@ -225,10 +225,10 @@
             </div>
             <div class="google-verified-strip">
               <span class="google-check-icon">✓</span>
-              <span>100% Verified Candidate Feedback</span>
+              <span>100% Verified Candidate Feedback ↗</span>
             </div>
           </div>
-        </div>
+        </a>
 
         <div class="about-reviews-controls">
           <button type="button" class="about-slider-nav-btn" id="aboutRevPrevBtn" aria-label="Previous Reviews" onclick="slideAboutReviews('prev')">
@@ -243,285 +243,57 @@
 
     <div class="about-reviews-slider-wrapper" id="aboutReviewsWrapper">
       <div class="about-reviews-slider-track" id="aboutReviewsTrack">
-        <!-- Review 1: Aswathy Babu -->
-        <article class="about-review-card">
-          <div class="about-review-top-bar">
-            <span class="about-review-pathway-badge">Study Abroad Counselling</span>
-            <div class="google-micro-logo" title="Google Verified Review">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-              </svg>
+        @php
+          $avatarColors = ['avatar-blue', 'avatar-indigo', 'avatar-green', 'avatar-purple', 'avatar-teal', 'avatar-pink', 'avatar-amber'];
+        @endphp
+        @forelse($reviews ?? [] as $rev)
+          @php
+            $colorClass = $avatarColors[$loop->index % count($avatarColors)];
+          @endphp
+          <article class="about-review-card">
+            <div class="about-review-top-bar">
+              <span class="about-review-pathway-badge">{{ $rev->badge ?: 'Verified Experience' }}</span>
+              <div class="google-micro-logo" title="Google Verified Review">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                </svg>
+              </div>
             </div>
-          </div>
-          
-          <div class="about-review-stars-row">
-            <span class="review-stars-amber">★★★★★</span>
-            <span class="review-time-stamp">Verified Google Review</span>
-          </div>
-
-          <p class="about-review-body">“I had a great experience with All Land Consultancy. The staff were very professional and helpful throughout the process. Highly recommended for overseas education.”</p>
-
-          <div class="about-review-footer">
-            <div class="about-user-avatar avatar-blue">A</div>
-            <div class="about-user-meta">
-              <span class="user-name">Aswathy Babu <span class="verified-icon" title="Verified Review">✓</span></span>
-              <span class="review-source">Aluva Candidate • Verified Feedback</span>
+            
+            <div class="about-review-stars-row">
+              <span class="review-stars-amber">{{ str_repeat('★', $rev->rating) }}</span>
+              <span class="review-time-stamp">{{ $rev->review_date ?: 'Verified Google Review' }}</span>
             </div>
-          </div>
-        </article>
 
-        <!-- Review 2: JITHIN P -->
-        <article class="about-review-card">
-          <div class="about-review-top-bar">
-            <span class="about-review-pathway-badge badge-teal">UK Student Visa</span>
-            <div class="google-micro-logo" title="Google Verified Review">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-              </svg>
+            <p class="about-review-body">“{{ $rev->review_text }}”</p>
+
+            <div class="about-review-footer">
+              <div class="about-user-avatar {{ $colorClass }}">{{ $rev->initial }}</div>
+              <div class="about-user-meta">
+                <span class="user-name">{{ $rev->author_name }} <span class="verified-icon" title="Verified Review">✓</span></span>
+                <span class="review-source">{{ $rev->location_tag ?: 'Verified Candidate • Feedback' }}</span>
+              </div>
             </div>
-          </div>
-          
-          <div class="about-review-stars-row">
-            <span class="review-stars-amber">★★★★★</span>
-            <span class="review-time-stamp">Verified Google Review</span>
-          </div>
-
-          <p class="about-review-body">“Best consultancy in Aluva. They provided excellent guidance for my UK student visa. The process was smooth and they were always available to clear my doubts.”</p>
-
-          <div class="about-review-footer">
-            <div class="about-user-avatar avatar-indigo">J</div>
-            <div class="about-user-meta">
-              <span class="user-name">JITHIN P <span class="verified-icon" title="Verified Review">✓</span></span>
-              <span class="review-source">UK Student Route • Verified Review</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Review 3: Shamin -->
-        <article class="about-review-card">
-          <div class="about-review-top-bar">
-            <span class="about-review-pathway-badge badge-orange">Germany Placement</span>
-            <div class="google-micro-logo" title="Google Verified Review">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-              </svg>
-            </div>
-          </div>
-          
-          <div class="about-review-stars-row">
-            <span class="review-stars-amber">★★★★★</span>
-            <span class="review-time-stamp">Verified Google Review</span>
-          </div>
-
-          <p class="about-review-body">“Highly recommended for Germany placement. They have deep knowledge about the process and helped me at every stage of my application journey.”</p>
-
-          <div class="about-review-footer">
-            <div class="about-user-avatar avatar-green">S</div>
-            <div class="about-user-meta">
-              <span class="user-name">Shamin <span class="verified-icon" title="Verified Review">✓</span></span>
-              <span class="review-source">Germany Pathway • Verified Review</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Review 4: Anandu -->
-        <article class="about-review-card">
-          <div class="about-review-top-bar">
-            <span class="about-review-pathway-badge badge-purple">Documentation &amp; Visa</span>
-            <div class="google-micro-logo" title="Google Verified Review">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-              </svg>
-            </div>
-          </div>
-          
-          <div class="about-review-stars-row">
-            <span class="review-stars-amber">★★★★★</span>
-            <span class="review-time-stamp">Verified Google Review</span>
-          </div>
-
-          <p class="about-review-body">“Professional and reliable service. They handled my documentation with great care and ensured everything was submitted on time.”</p>
-
-          <div class="about-review-footer">
-            <div class="about-user-avatar avatar-purple">A</div>
-            <div class="about-user-meta">
-              <span class="user-name">Anandu <span class="verified-icon" title="Verified Review">✓</span></span>
-              <span class="review-source">Visa Processing • Verified Review</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Review 5: Riya -->
-        <article class="about-review-card">
-          <div class="about-review-top-bar">
-            <span class="about-review-pathway-badge badge-teal">Visa Dossier Filing</span>
-            <div class="google-micro-logo" title="Google Verified Review">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-              </svg>
-            </div>
-          </div>
-          
-          <div class="about-review-stars-row">
-            <span class="review-stars-amber">★★★★★</span>
-            <span class="review-time-stamp">Verified Google Review</span>
-          </div>
-
-          <p class="about-review-body">“Great support for visa documentation. Thank you team All Land for making my dream of studying abroad a reality!”</p>
-
-          <div class="about-review-footer">
-            <div class="about-user-avatar avatar-pink">R</div>
-            <div class="about-user-meta">
-              <span class="user-name">Riya <span class="verified-icon" title="Verified Review">✓</span></span>
-              <span class="review-source">Study Abroad • Verified Review</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Review 6: Sinto Varghese -->
-        <article class="about-review-card">
-          <div class="about-review-top-bar">
-            <span class="about-review-pathway-badge badge-orange">Overseas Career Guidance</span>
-            <div class="google-micro-logo" title="Google Verified Review">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-              </svg>
-            </div>
-          </div>
-          
-          <div class="about-review-stars-row">
-            <span class="review-stars-amber">★★★★★</span>
-            <span class="review-time-stamp">Verified Google Review</span>
-          </div>
-
-          <p class="about-review-body">“Good service. I am happy with the guidance I received for my overseas career planning. Highly recommended.”</p>
-
-          <div class="about-review-footer">
-            <div class="about-user-avatar avatar-teal">S</div>
-            <div class="about-user-meta">
-              <span class="user-name">Sinto Varghese <span class="verified-icon" title="Verified Review">✓</span></span>
-              <span class="review-source">Career Planning • Verified Review</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Review 7: Jeena George -->
-        <article class="about-review-card">
-          <div class="about-review-top-bar">
-            <span class="about-review-pathway-badge">University Shortlisting</span>
-            <div class="google-micro-logo" title="Google Verified Review">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-              </svg>
-            </div>
-          </div>
-          
-          <div class="about-review-stars-row">
-            <span class="review-stars-amber">★★★★★</span>
-            <span class="review-time-stamp">Verified Google Review</span>
-          </div>
-
-          <p class="about-review-body">“I had an excellent experience with All Land Consultancy. The team was incredibly supportive and knowledgeable, guiding me through every step.”</p>
-
-          <div class="about-review-footer">
-            <div class="about-user-avatar avatar-blue">J</div>
-            <div class="about-user-meta">
-              <span class="user-name">Jeena George <span class="verified-icon" title="Verified Review">✓</span></span>
-              <span class="review-source">Admissions Route • Verified Review</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Review 8: Megha Sunny -->
-        <article class="about-review-card">
-          <div class="about-review-top-bar">
-            <span class="about-review-pathway-badge badge-orange">German Student Visa</span>
-            <div class="google-micro-logo" title="Google Verified Review">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-              </svg>
-            </div>
-          </div>
-          
-          <div class="about-review-stars-row">
-            <span class="review-stars-amber">★★★★★</span>
-            <span class="review-time-stamp">Verified Google Review</span>
-          </div>
-
-          <p class="about-review-body">“Really a great experience. They helped me to get my German Student Visa more easier. Thank you All Land!”</p>
-
-          <div class="about-review-footer">
-            <div class="about-user-avatar avatar-amber">M</div>
-            <div class="about-user-meta">
-              <span class="user-name">Megha Sunny <span class="verified-icon" title="Verified Review">✓</span></span>
-              <span class="review-source">Germany Student Visa • Verified Review</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Review 9: Rahul -->
-        <article class="about-review-card">
-          <div class="about-review-top-bar">
-            <span class="about-review-pathway-badge">Study Abroad Route</span>
-            <div class="google-micro-logo" title="Google Verified Review">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-              </svg>
-            </div>
-          </div>
-          
-          <div class="about-review-stars-row">
-            <span class="review-stars-amber">★★★★★</span>
-            <span class="review-time-stamp">Verified Google Review</span>
-          </div>
-
-          <p class="about-review-body">“Good experience overall. The staff was helpful and the process was well-explained. Satisfied with the service.”</p>
-
-          <div class="about-review-footer">
-            <div class="about-user-avatar avatar-blue">R</div>
-            <div class="about-user-meta">
-              <span class="user-name">Rahul <span class="verified-icon" title="Verified Review">✓</span></span>
-              <span class="review-source">Global Admissions • Verified Review</span>
-            </div>
-          </div>
-        </article>
-      </div>
+          </article>
+        @empty
+          <div style="padding:40px;text-align:center;color:#64748B;width:100%;">No reviews published yet.</div>
+        @endforelse
+</div>
     </div>
 
     <!-- Pagination Dots -->
     <div class="about-reviews-slider-dots" id="aboutReviewsDots" role="tablist" aria-label="Reviews slider pagination"></div>
-  </div>
-</section>
 
-    <!-- Pagination Dots -->
-    <div class="about-reviews-slider-dots" id="aboutReviewsDots" role="tablist" aria-label="Reviews slider pagination"></div>
+    <!-- Verified Google CTA link -->
+    <div style="text-align:center;margin-top:24px;">
+      <a href="https://maps.google.com/?q=All+Land+Consultancy+Aluva" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#0580C1;background:#F0F9FF;padding:10px 22px;border-radius:9999px;border:1.5px solid #BAE6FD;text-decoration:none;box-shadow:0 2px 8px rgba(5,128,193,0.12);">
+        <span>⭐ View All 401+ Reviews Directly on Google Maps</span>
+        <span>↗</span>
+      </a>
+    </div>
   </div>
 </section>
 

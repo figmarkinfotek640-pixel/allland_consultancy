@@ -11,6 +11,7 @@ use App\Models\Blog;
 use App\Models\Destination;
 use App\Models\Inquiry;
 use App\Models\InstagramReel;
+use App\Models\Review;
 use App\Mail\InquiryThankYouMail;
 use App\Mail\AdminInquiryNotificationMail;
 use Illuminate\Support\Facades\Mail;
@@ -367,6 +368,62 @@ class AlllandAppTest extends TestCase
         $deleteResp = $this->actingAs($this->adminUser)->delete("/admin/reels/{$reel->id}");
         $deleteResp->assertRedirect('/admin/reels');
         $this->assertDatabaseMissing('instagram_reels', ['id' => $reel->id]);
+    }
+
+    public function test_admin_can_manage_google_reviews(): void
+    {
+        // 1. Admin can access reviews index
+        $indexResp = $this->actingAs($this->adminUser)->get('/admin/reviews');
+        $indexResp->assertStatus(200);
+        $indexResp->assertSee('Verified Google Reviews');
+
+        // 2. Admin can create a review
+        $reviewData = [
+            'author_name' => 'Dr. Karthik S',
+            'rating' => 5,
+            'badge' => 'Germany Adaptation',
+            'location_tag' => 'Aluva Desk',
+            'review_date' => '2 weeks ago',
+            'review_text' => 'Seamless adaptation processing and prompt assistance throughout.',
+            'display_order' => 99,
+            'is_active' => '1',
+        ];
+
+        $postResp = $this->actingAs($this->adminUser)->post('/admin/reviews', $reviewData);
+        $postResp->assertRedirect('/admin/reviews');
+        $this->assertDatabaseHas('reviews', ['author_name' => 'Dr. Karthik S']);
+
+        $rev = Review::where('author_name', 'Dr. Karthik S')->first();
+        $this->assertNotNull($rev);
+
+        // 3. Admin can toggle active status
+        $toggleResp = $this->actingAs($this->adminUser)->patch("/admin/reviews/{$rev->id}/toggle");
+        $toggleResp->assertRedirect('/admin/reviews');
+        $this->assertDatabaseHas('reviews', [
+            'id' => $rev->id,
+            'is_active' => false,
+        ]);
+
+        // 4. Admin can update review
+        $updateResp = $this->actingAs($this->adminUser)->put("/admin/reviews/{$rev->id}", array_merge($reviewData, [
+            'author_name' => 'Dr. Karthik S Updated',
+            'is_active' => '1',
+        ]));
+        $updateResp->assertRedirect('/admin/reviews');
+        $this->assertDatabaseHas('reviews', ['author_name' => 'Dr. Karthik S Updated']);
+
+        // 5. Admin can delete review
+        $delResp = $this->actingAs($this->adminUser)->delete("/admin/reviews/{$rev->id}");
+        $delResp->assertRedirect('/admin/reviews');
+        $this->assertDatabaseMissing('reviews', ['id' => $rev->id]);
+    }
+
+    public function test_about_page_shows_google_reviews(): void
+    {
+        $response = $this->get('/about');
+        $response->assertStatus(200);
+        $response->assertSee('Verified Google Reviews');
+        $response->assertSee('401+ Google Reviews');
     }
 }
 

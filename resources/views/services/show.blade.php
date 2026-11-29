@@ -307,11 +307,11 @@
             <p class="service-callout-subtitle">Connect with our senior career &amp; overseas education advisors or visit our Kerala offices.</p>
           </div>
           <div class="service-callout-actions">
-            <a href="https://wa.me/918590724242?text=Hello%20All%20Land,%20I%20am%20interested%20in%20{{ urlencode($service->title) }}" target="_blank" rel="noopener" class="service-callout-btn-primary">
+            <a href="https://wa.me/918590724242?text=Hello%20All%20Land,%20I%20am%20interested%20in%20{{ urlencode($service->title) }}" target="_blank" rel="noopener" class="service-callout-btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:9999px;background:#D9561A;color:#FFFFFF;font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 4px 14px rgba(217,86,26,0.35);">
               <span style="font-size:16px;">💬</span>
               <span>Enquire on WhatsApp (+91 8590 724 242)</span>
             </a>
-            <a href="{{ route('contact') }}" class="service-callout-btn-ghost">
+            <a href="{{ route('contact') }}" class="service-callout-btn-ghost" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:9999px;background:#F0F9FF;color:#0580C1;border:1.5px solid #BAE6FD;font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 2px 8px rgba(5,128,193,0.12);">
               <span style="font-size:16px;">📍</span>
               <span>Book Office Appointment in Aluva</span>
             </a>

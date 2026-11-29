@@ -1124,5 +1124,11 @@ class DatabaseSeeder extends Seeder
         foreach ($destinations as $dest) {
             Destination::updateOrCreate(['slug' => $dest['slug']], $dest);
         }
+
+        // 7. Seed Instagram Reels & Reviews
+        $this->call([
+            InstagramReelsSeeder::class,
+            ReviewSeeder::class,
+        ]);
     }
 }

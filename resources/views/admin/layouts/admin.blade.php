@@ -504,7 +504,10 @@
     /* Universal SVG size protection across admin to prevent blowout */
     svg.w-5, svg.h-5, svg.w-4, svg.h-4, svg.w-6, svg.h-6,
     nav[role="navigation"] svg,
-    .pagination svg {
+    nav svg,
+    .pagination svg,
+    .admin-table svg,
+    .card svg {
       width: 16px !important;
       height: 16px !important;
       min-width: 16px !important;
@@ -686,6 +689,9 @@
       </a>
       <a href="{{ route('admin.reels.index') }}" class="admin-nav-item {{ request()->routeIs('admin.reels.*') ? 'active' : '' }}">
         <span>📱</span> Instagram Reels
+      </a>
+      <a href="{{ route('admin.reviews.index') }}" class="admin-nav-item {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
+        <span>⭐</span> Google Reviews
       </a>
       
       <div style="height: 1px; background: rgba(255,255,255,0.08); margin: 12px 0;"></div>
