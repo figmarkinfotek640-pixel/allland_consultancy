@@ -301,13 +301,19 @@
         @endif
 
         <!-- Action Callout Strip -->
-        <div class="service-card">
-          <div class="dest-hero-actions">
-            <a href="https://wa.me/918590724242?text=Hello%20All%20Land,%20I%20am%20interested%20in%20{{ urlencode($service->title) }}" target="_blank" rel="noopener" class="btn-primary">
-              Enquire on WhatsApp (+91 8590 724 242)
+        <div class="service-card service-callout-card">
+          <div class="service-callout-header">
+            <h4 class="service-callout-title">Ready to Take the Next Step?</h4>
+            <p class="service-callout-subtitle">Connect with our senior career &amp; overseas education advisors or visit our Kerala offices.</p>
+          </div>
+          <div class="service-callout-actions">
+            <a href="https://wa.me/918590724242?text=Hello%20All%20Land,%20I%20am%20interested%20in%20{{ urlencode($service->title) }}" target="_blank" rel="noopener" class="service-callout-btn-primary">
+              <span style="font-size:16px;">💬</span>
+              <span>Enquire on WhatsApp (+91 8590 724 242)</span>
             </a>
-            <a href="{{ route('contact') }}" class="btn-ghost dest-hero-btn-ghost">
-              Book Office Appointment in Aluva
+            <a href="{{ route('contact') }}" class="service-callout-btn-ghost">
+              <span style="font-size:16px;">📍</span>
+              <span>Book Office Appointment in Aluva</span>
             </a>
           </div>
         </div>

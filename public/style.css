@@ -13308,3 +13308,102 @@ body {
     gap: 0;
   }
 }
+
+/* ==========================================================================
+   SERVICE CALLOUT ACTION STRIP & VISIBILITY ENHANCEMENTS
+   ========================================================================== */
+.service-callout-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E2E8F0 !important;
+  border-radius: 20px !important;
+  padding: 26px 30px !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.service-callout-card:hover {
+  border-color: #0580C1 !important;
+  box-shadow: 0 14px 34px -8px rgba(5, 128, 193, 0.16), 0 0 0 1.5px rgba(5, 128, 193, 0.35) !important;
+  transform: translateY(-3px) !important;
+}
+
+.service-callout-header {
+  margin-bottom: 16px;
+}
+
+.service-callout-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 20px;
+  color: #1D253A;
+  margin: 0 0 5px;
+  line-height: 1.3;
+}
+
+.service-callout-subtitle {
+  font-size: 13.5px;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.service-callout-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.service-callout-btn-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 11px 22px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  background: #D9561A !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #D9561A !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(217, 86, 26, 0.28) !important;
+  transition: all 0.25s ease !important;
+}
+
+.service-callout-btn-primary:hover {
+  background: #B84310 !important;
+  border-color: #B84310 !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(217, 86, 26, 0.38) !important;
+}
+
+.service-callout-btn-ghost,
+.service-card .dest-hero-actions .btn-ghost,
+.service-card .dest-hero-btn-ghost,
+.service-card .btn-ghost {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 11px 22px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  background: #F0F9FF !important;
+  color: #0580C1 !important;
+  border: 1.5px solid #0580C1 !important;
+  text-decoration: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 2px 8px rgba(5, 128, 193, 0.1) !important;
+  transition: all 0.25s ease !important;
+}
+
+.service-callout-btn-ghost:hover,
+.service-card .dest-hero-actions .btn-ghost:hover,
+.service-card .dest-hero-btn-ghost:hover,
+.service-card .btn-ghost:hover {
+  background: #0580C1 !important;
+  color: #FFFFFF !important;
+  border-color: #0580C1 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(5, 128, 193, 0.28) !important;
+}
