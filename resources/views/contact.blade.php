@@ -384,18 +384,19 @@
         <div class="info-sidebar-card map-card">
           <div class="map-card-header">
             <div>
-              <h4 class="map-card-title">All-Land Official Location</h4>
-              <p class="map-card-sub">All-Land Tours &amp; Travels Pvt Ltd</p>
+              <h4 class="map-card-title">Aluva Head Office Location</h4>
+              <p class="map-card-sub">All Land Consultancy &bull; Pump Junction, Aluva</p>
             </div>
-            <a href="https://www.google.com/maps?cid=4032153699426427113" target="_blank" rel="noopener" class="map-open-link">Open in Maps ↗</a>
+            <a href="https://maps.google.com/?q=All+Land+Consultancy+Laxmanas+Tower+Pump+Junction+Aluva+Kerala+683101" target="_blank" rel="noopener" class="map-open-link">Open in Maps ↗</a>
           </div>
           <div class="map-frame">
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d503137.7463000782!2d76.187182!3d9.8701865!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07cded63b41f29%3A0x37f5166d2616e0e9!2sAll-Land%20Tours%20%26%20Travels%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1795853713448!5m2!1sen!2sin" 
+              src="https://maps.google.com/maps?q=All%20Land%20Consultancy%2C%20Pump%20Junction%2C%20Aluva%2C%20Kerala%20683101&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" 
               style="border:0; width:100%; height:100%;" 
               allowfullscreen="" 
               loading="lazy" 
-              referrerpolicy="strict-origin-when-cross-origin">
+              referrerpolicy="no-referrer-when-downgrade"
+              title="All Land Consultancy Aluva Head Office Location">
             </iframe>
           </div>
         </div>
