@@ -186,10 +186,6 @@
           @else
             <a href="{{ $reel->reel_url }}" target="_blank" rel="noopener noreferrer" class="insta-reel-media" aria-label="Watch {{ $reel->title }} on Instagram">
               <img class="insta-reel-video" src="{{ $reel->thumbnail_url }}" alt="{{ $reel->title }}" loading="lazy">
-              
-              <div class="insta-reel-play-btn" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
-              </div>
             </a>
           @endif
 
