@@ -10,35 +10,43 @@ class ReviewController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Review::query();
+        try {
+            $query = Review::query();
 
-        if ($request->filled('status')) {
-            if ($request->status === 'active') {
-                $query->where('is_active', true);
-            } elseif ($request->status === 'inactive') {
-                $query->where('is_active', false);
+            if ($request->filled('status')) {
+                if ($request->status === 'active') {
+                    $query->where('is_active', true);
+                } elseif ($request->status === 'inactive') {
+                    $query->where('is_active', false);
+                }
             }
+
+            if ($request->filled('rating')) {
+                $query->where('rating', (int) $request->rating);
+            }
+
+            if ($request->filled('search')) {
+                $term = '%' . $request->search . '%';
+                $query->where(function ($q) use ($term) {
+                    $q->where('author_name', 'like', $term)
+                      ->orWhere('review_text', 'like', $term)
+                      ->orWhere('badge', 'like', $term)
+                      ->orWhere('location_tag', 'like', $term);
+                });
+            }
+
+            $totalCount = Review::count();
+            $activeCount = Review::where('is_active', true)->count();
+            $fiveStarCount = Review::where('rating', 5)->count();
+
+            $reviews = $query->orderBy('display_order', 'asc')->latest('id')->paginate(10);
+        } catch (\Throwable $e) {
+            $reviews = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 10);
+            $totalCount = 0;
+            $activeCount = 0;
+            $fiveStarCount = 0;
+            session()->flash('error', 'The reviews database table has not been created yet. Please run: php artisan migrate --force');
         }
-
-        if ($request->filled('rating')) {
-            $query->where('rating', (int) $request->rating);
-        }
-
-        if ($request->filled('search')) {
-            $term = '%' . $request->search . '%';
-            $query->where(function ($q) use ($term) {
-                $q->where('author_name', 'like', $term)
-                  ->orWhere('review_text', 'like', $term)
-                  ->orWhere('badge', 'like', $term)
-                  ->orWhere('location_tag', 'like', $term);
-            });
-        }
-
-        $totalCount = Review::count();
-        $activeCount = Review::where('is_active', true)->count();
-        $fiveStarCount = Review::where('rating', 5)->count();
-
-        $reviews = $query->orderBy('display_order', 'asc')->latest('id')->paginate(10);
 
         return view('admin.reviews.index', compact('reviews', 'totalCount', 'activeCount', 'fiveStarCount'));
     }

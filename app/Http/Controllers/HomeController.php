@@ -20,7 +20,11 @@ class HomeController extends Controller
         $blogs = Blog::published()->take(3)->get();
         $featuredCourses = Course::featured()->take(4)->get();
         $reels = InstagramReel::active()->ordered()->get();
-        $reviews = Review::active()->ordered()->get();
+        try {
+            $reviews = Review::active()->ordered()->get();
+        } catch (\Throwable $e) {
+            $reviews = collect();
+        }
 
         // Dynamic country destination data from MySQL
         $destinations = Destination::active()->get();

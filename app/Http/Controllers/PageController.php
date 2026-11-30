@@ -11,7 +11,11 @@ class PageController extends Controller
 {
     public function about()
     {
-        $reviews = Review::active()->ordered()->get();
+        try {
+            $reviews = Review::active()->ordered()->get();
+        } catch (\Throwable $e) {
+            $reviews = collect();
+        }
         return view('about', compact('reviews'));
     }
 }
